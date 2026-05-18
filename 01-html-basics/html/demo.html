@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<!-- ================ 文档声明 ================ -->
+<!-- DOCTYPE 告诉浏览器这是一个 HTML5 文档 -->
+<html lang="zh-CN">
+
+<head>
+    <!-- ===== meta 标签：提供网页的元数据 ===== -->
+    <meta charset="UTF-8">
+    <!-- ↑ 字符编码，推荐用 UTF-8，支持中文 -->
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- ↑ 视口设置：让页面在移动端正确缩放 -->
+
+    <meta name="description" content="HTML 基础知识学习示例">
+    <!-- ↑ 页面描述，会显示在搜索引擎结果中 -->
+
+    <meta name="keywords" content="HTML, 学习, 教程, 前端">
+    <!-- ↑ 页面关键词（对 SEO 作用已不大，但保留了解） -->
+
+    <meta name="author" content="HTML Learner">
+
+    <title>HTML 全知识点学习示例</title>
+    <!-- ↑ 浏览器标签栏显示的标题 -->
+
+    <!-- 引入外部 CSS 样式文件 -->
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+    <!-- ============================================================ -->
+    <!-- ═══════════════  顶部：语义化头部  ═══════════════ -->
+    <!-- ============================================================ -->
+    <header id="top">
+        <h1>📖 HTML 知识点大全</h1>
+        <!-- 页面主体标题，一个页面建议只用一个 h1 -->
+        <p>本文件涵盖 HTML 最常用的标签和属性，<strong>配合浏览器实际效果</strong>学习效果更佳。</p>
+    </header>
+
+    <!-- ===== 语义化导航 nav ===== -->
+    <nav>
+        <h2>📑 目录（锚点链接导航）</h2>
+        <ul>
+            <li><a href="#text">文本标签</a></li>
+            <li><a href="#format">文本格式化</a></li>
+            <li><a href="#list">列表</a></li>
+            <li><a href="#link-image">链接与图片</a></li>
+            <li><a href="#table">表格</a></li>
+            <li><a href="#form">表单</a></li>
+            <li><a href="#entity">HTML 实体</a></li>
+            <li><a href="#semantic">语义化标签</a></li>
+            <li><a href="#media">多媒体</a></li>
+            <li><a href="#other">其他实用标签</a></li>
+        </ul>
+    </nav>
+
+    <hr>
+    <!-- ↑ 水平线：分隔内容，也是块级元素 -->
+
+
+    <!-- ============================================================ -->
+    <!-- ═══════════════  1. 文本标签  ═══════════════ -->
+    <!-- ============================================================ -->
+    <section id="text">
+        <h2>1. 文本标签</h2>
+
+        <!-- 标题级联 h1 ~ h6 -->
+        <h1>h1 标题（最大）</h1>
+        <h2>h2 标题</h2>
+        <h3>h3 标题</h3>
+        <h4>h4 标题</h4>
+        <h5>h5 标题</h5>
+        <h6>h6 标题（最小）</h6>
+        <!-- ↑ 标题从 h1 到 h6 字体逐级变小。注意：h1 每个页面只用一次（SEO 最佳实践） -->
+
+        <!-- 段落 p -->
+        <p>这是一个段落 &lt;p&gt;。段落是块级元素，会自动换行，前后有默认间距。</p>
+        <p>这是第二个段落。注意：HTML 中的多个          空格和
+        换行在浏览器中只会显示为一个空格。</p>
+        <!-- ↑ HTML 中连续空格和换行会被合并为一个空格 -->
+
+        <!-- 换行 br / 与水平线 hr -->
+        <p>这是一行文字，<br>这是换行后的文字（&lt;br&gt; 是空元素，没有闭合标签）。</p>
+
+        <!-- 行内元素 span -->
+        <p>使用 <span style="color: red;">&lt;span&gt;</span> 包裹部分文字，可以单独设置样式。</p>
+        <!-- span 是行内元素，不会换行，常用于局部样式 -->
+    </section>
+
+    <hr>
+
+
+    <!-- ============================================================ -->
+    <!-- ═══════════════  2. 文本格式化  ═══════════════ -->
+    <!-- ============================================================ -->
+    <section id="format">
+        <h2>2. 文本格式化标签</h2>
+
+        <p><strong>&lt;strong&gt; 加粗（语义强</strong>，推荐使用）</p>
+        <p><b>&lt;b&gt; 加粗（仅样式，无语义）</b></p>
+
+        <p><em>&lt;em&gt; 斜体强调</em>（推荐使用）</p>
+        <p><i>&lt;i&gt; 斜体（仅样式）</i></p>
+
+        <p><mark>&lt;mark&gt; 高亮标记</mark></p>
+        <p><small>&lt;small&gt; 小号文字</small>（常用于版权、注释）</p>
+        <p><del>&lt;del&gt; 删除线</del> / <ins>&lt;ins&gt; 下划线（插入）</ins></p>
+
+        <p>下标：H<sub>2</sub>O（&lt;sub&gt;）</p>
+        <p>上标：10<sup>2</sup> = 100（&lt;sup&gt;）</p>
+
+        <blockquote>
+            <p>&lt;blockquote&gt; 长引用：这是一个块级引用，浏览器通常会缩进显示。</p>
+            <cite>—— 出处用 &lt;cite&gt; 标签</cite>
+        </blockquote>
+
+        <p>短引用：鲁迅说：<q>&lt;q&gt; 引用的内容会自动加引号</q></p>
+
+        <!-- pre 保留所有空格和换行 -->
+        <pre>
+&lt;pre&gt; 标签
+  保留    所有
+    空格  和
+  换行  格式
+        </pre>
+
+        <!-- code 代码片段 -->
+        <p>行内代码：<code>&lt;code&gt;hello world&lt;/code&gt;</code></p>
+
+        <!-- 缩写 abbr -->
+        <p><abbr title="HyperText Markup Language">&lt;abbr&gt;HTML&lt;/abbr&gt;</abbr> 鼠标悬停可看到全称</p>
+
+        <!-- 地址 address -->
+        <address>
+            &lt;address&gt;：联系信息，通常显示为斜体<br>
+            作者：小明<br>
+            邮箱：xiao@example.com
+        </address>
+    </section>
+
+    <hr>
+
+
+    <!-- ============================================================ -->
+    <!-- ═══════════════  3. 列表  ═══════════════ -->
+    <!-- ============================================================ -->
+    <section id="list">
+        <h2>3. 列表</h2>
+
+        <h3>无序列表 &lt;ul&gt;（项目符号）</h3>
+        <ul>
+            <li>苹果</li>
+            <li>香蕉</li>
+            <li>橘子</li>
+        </ul>
+
+        <h3>有序列表 &lt;ol&gt;（编号）</h3>
+        <ol>
+            <li>第一步：打开冰箱</li>
+            <li>第二步：把大象放进去</li>
+            <li>第三步：关上冰箱</li>
+        </ol>
+
+        <h3>有序列表属性：type（编号类型）</h3>
+        <ol type="A">
+            <li>大写字母编号（type="A"）</li>
+            <li>第二项</li>
+        </ol>
+        <ol type="i">
+            <li>小写罗马数字（type="i"）</li>
+            <li>第二项</li>
+        </ol>
+
+        <h3>有序列表属性：start / reversed</h3>
+        <ol start="5" reversed>
+            <li>从 5 开始倒序</li>
+            <li>第 4</li>
+            <li>第 3</li>
+        </ol>
+
+        <h3>定义列表 &lt;dl&gt;</h3>
+        <dl>
+            <dt>&lt;dt&gt;：术语/名词</dt>
+            <dd>&lt;dd&gt;：对应的描述/定义</dd>
+
+            <dt>HTML</dt>
+            <dd>超文本标记语言，用于构建网页结构。</dd>
+
+            <dt>CSS</dt>
+            <dd>层叠样式表，用于美化网页。</dd>
+        </dl>
+
+        <h3>列表嵌套</h3>
+        <ul>
+            <li>前端技术
+                <ul>
+                    <li>HTML</li>
+                    <li>CSS</li>
+                    <li>JavaScript</li>
+                </ul>
+            </li>
+            <li>后端技术
+                <ul>
+                    <li>Python</li>
+                    <li>Java</li>
+                </ul>
+            </li>
+        </ul>
+    </section>
+
+    <hr>
+
+
+    <!-- ============================================================ -->
+    <!-- ═══════════════  4. 链接与图片  ═══════════════ -->
+    <!-- ============================================================ -->
+    <section id="link-image">
+        <h2>4. 链接与图片</h2>
+
+        <h3>链接 &lt;a&gt;</h3>
+        <!-- a 标签的 target 属性：
+             _self  - 当前窗口打开（默认）
+             _blank - 新窗口打开
+        -->
+        <p>
+            <a href="https://www.baidu.com" target="_blank">打开百度（新窗口，target="_blank"）</a>
+        </p>
+        <p>
+            <a href="https://www.baidu.com" target="_self">打开百度（当前窗口，target="_self"）</a>
+        </p>
+        <p>
+            <a href="#top">回到顶部（锚点链接：href="#top"）</a>
+        </p>
+        <p>
+            <a href="mailto:example@mail.com">发送邮件（href="mailto:..."）</a>
+        </p>
+        <p>
+            <a href="tel:+861234567890">拨打电话（href="tel:..."）</a>
+        </p>
+        <p>
+            <a href="https://example.com" title="鼠标悬停时的提示文字">带提示的链接（title 属性）</a>
+        </p>
+
+        <h3>图片 &lt;img&gt;</h3>
+        <!-- img 是空元素（自闭合） -->
+        <figure>
+            <img
+                src="https://picsum.photos/400/200"
+                alt="随机图片（由 picsum.photos 生成）"
+                width="400"
+                height="200"
+                loading="lazy"
+            >
+            <!-- ↑ loading="lazy" 实现图片懒加载（屏幕外图片延迟加载） -->
+            <!-- alt 属性：图片无法显示时的替代文本，对无障碍访问很重要 -->
+            <figcaption>&lt;figcaption&gt;：图片标题 / 说明文字</figcaption>
+        </figure>
+
+        <p>
+            <img src="404-not-found.jpg" alt="当图片加载失败时显示这段文字" width="200" height="50">
+        </p>
+    </section>
+
+    <hr>
+
+
+    <!-- ============================================================ -->
+    <!-- ═══════════════  5. 表格  ═══════════════ -->
+    <!-- ============================================================ -->
+    <section id="table">
+        <h2>5. 表格</h2>
+
+        <!-- table：最基本的表格结构 -->
+        <table border="1" cellpadding="8" cellspacing="0">
+            <!-- ↑ border="1" 加边框  cellpadding 内边距  cellspacing 单元格间距 -->
+            <caption>&lt;caption&gt;：表格标题</caption>
+
+            <!-- thead：表头区域（语义分组） -->
+            <thead>
+                <tr>
+                    <!-- tr = 行 -->
+                    <th>&lt;th&gt; 表头 1</th>
+                    <th>&lt;th&gt; 表头 2</th>
+                    <th>&lt;th&gt; 表头 3</th>
+                </tr>
+            </thead>
+
+            <!-- tbody：表格主体 -->
+            <tbody>
+                <tr>
+                    <td>&lt;td&gt; 数据 1</td>
+                    <td>数据 2</td>
+                    <td>数据 3</td>
+                </tr>
+                <tr>
+                    <td>行 2 列 1</td>
+                    <td>行 2 列 2</td>
+                    <td>行 2 列 3</td>
+                </tr>
+            </tbody>
+
+            <!-- tfoot：表脚区域 -->
+            <tfoot>
+                <tr>
+                    <td colspan="3">&lt;tfoot&gt; 表脚 &amp; colspan="3" 跨 3 列</td>
+                </tr>
+            </tfoot>
+        </table>
+
+        <h3>合并单元格：colspan / rowspan</h3>
+        <table border="1" cellpadding="8" cellspacing="0">
+            <tr>
+                <td colspan="2" style="text-align:center;" bgcolor="#f0f0f0">colspan="2" 跨列合并</td>
+                <td>普通列</td>
+            </tr>
+            <tr>
+                <td rowspan="2" style="background:#ffe0e0;">rowspan="2"<br>跨行合并</td>
+                <td>数据</td>
+                <td>数据</td>
+            </tr>
+            <tr>
+                <td>数据</td>
+                <td>数据</td>
+            </tr>
+        </table>
+    </section>
+
+    <hr>
+
+
+    <!-- ============================================================ -->
+    <!-- ═══════════════  6. 表单  ═══════════════ -->
+    <!-- ============================================================ -->
+    <section id="form">
+        <h2>6. 表单 &lt;form&gt;</h2>
+
+        <!-- action: 提交地址  method: GET / POST -->
+        <!-- 这里 action="#" 表示提交到当前页面（不实际发送） -->
+        <form action="#" method="post">
+
+            <!-- fieldset + legend：表单分组 -->
+            <fieldset>
+                <legend>&lt;fieldset&gt; 分组标题 &lt;legend&gt;</legend>
+
+                <!-- 文本输入 -->
+                <p>
+                    <label for="username">&lt;label&gt; 用户名：</label>
+                    <input type="text" id="username" name="username"
+                           placeholder="请输入用户名" required>
+                    <!-- ↑ required 表示必填 -->
+                    <!-- placeholder 输入提示文字 -->
+                    <!-- for 属性关联 input 的 id，点击 label 聚焦输入框 -->
+                </p>
+
+                <!-- 密码输入 -->
+                <p>
+                    <label for="pwd">密码：</label>
+                    <input type="password" id="pwd" name="password"
+                           placeholder="最少 6 位" minlength="6">
+                </p>
+
+                <!-- 邮箱 -->
+                <p>
+                    <label for="email">邮箱：</label>
+                    <input type="email" id="email" name="email"
+                           placeholder="xxx@example.com">
+                    <!-- ↑ type="email" 会自动校验邮箱格式 -->
+                </p>
+
+                <!-- 数字 -->
+                <p>
+                    <label for="age">年龄：</label>
+                    <input type="number" id="age" name="age"
+                           min="0" max="150" step="1" value="18">
+                    <!-- ↑ min/max 限制范围，step 步进值，value 默认值 -->
+                </p>
+
+                <!-- 日期 -->
+                <p>
+                    <label for="birthday">生日：</label>
+                    <input type="date" id="birthday" name="birthday">
+                </p>
+
+                <!-- 颜色选择器 -->
+                <p>
+                    <label for="favcolor">最喜欢的颜色：</label>
+                    <input type="color" id="favcolor" name="favcolor" value="#ff0000">
+                </p>
+
+                <!-- 滑块 range -->
+                <p>
+                    <label for="volume">音量：</label>
+                    <input type="range" id="volume" name="volume" min="0" max="100" value="50">
+                    <!-- ↑ range 显示为滑块 -->
+                </p>
+
+                <!-- 文件上传 -->
+                <p>
+                    <label for="avatar">上传头像：</label>
+                    <input type="file" id="avatar" name="avatar" accept="image/*">
+                    <!-- ↑ accept="image/*" 只允许选择图片文件 -->
+                </p>
+
+                <!-- hidden 隐藏字段（用户不可见） -->
+                <input type="hidden" name="token" value="abc123">
+                <!-- ↑ hidden 字段在页面上不可见，但提交时会被发送 -->
+            </fieldset>
+
+            <fieldset>
+                <legend>选择类输入</legend>
+
+                <!-- checkbox 复选框（可多选） -->
+                <p>爱好（&lt;input type="checkbox"&gt;）：</p>
+                <label><input type="checkbox" name="hobby" value="reading" checked> 阅读</label>
+                <label><input type="checkbox" name="hobby" value="music"> 音乐</label>
+                <label><input type="checkbox" name="hobby" value="sports"> 运动</label>
+                <!-- ↑ checked 表示默认选中 -->
+
+                <!-- radio 单选框（name 相同才互斥） -->
+                <p>性别（&lt;input type="radio"&gt;）：</p>
+                <label><input type="radio" name="gender" value="male" checked> 男</label>
+                <label><input type="radio" name="gender" value="female"> 女</label>
+                <label><input type="radio" name="gender" value="other"> 其他</label>
+
+                <!-- select + option 下拉菜单 -->
+                <p>
+                    <label for="city">城市（&lt;select&gt;）：</label>
+                    <select id="city" name="city">
+                        <option value="">-- 请选择 --</option>
+                        <option value="beijing">北京</option>
+                        <option value="shanghai" selected>上海（默认选中）</option>
+                        <option value="shenzhen">深圳</option>
+                    </select>
+                </p>
+
+                <!-- 带 group 的分组下拉 -->
+                <p>
+                    <label for="fruit">分组下拉（&lt;optgroup&gt;）：</label>
+                    <select id="fruit" name="fruit">
+                        <optgroup label="热带水果">
+                            <option value="banana">香蕉</option>
+                            <option value="mango">芒果</option>
+                        </optgroup>
+                        <optgroup label="温带水果">
+                            <option value="apple">苹果</option>
+                            <option value="pear">梨</option>
+                        </optgroup>
+                    </select>
+                </p>
+
+                <!-- textarea 多行文本 -->
+                <p>
+                    <label for="comment">留言（&lt;textarea&gt;）：</label><br>
+                    <textarea id="comment" name="comment" rows="4" cols="40"
+                              placeholder="请输入留言内容..." maxlength="200"></textarea>
+                    <!-- ↑ rows 行数  cols 列数  maxlength 最大字符数 -->
+                </p>
+            </fieldset>
+
+            <fieldset>
+                <legend>禁用 / 只读 / 必填 示例</legend>
+                <p>
+                    <label>禁用（disabled）：</label>
+                    <input type="text" value="不可编辑" disabled>
+                    <!-- ↑ disabled 不能修改且提交时不含该字段 -->
+                </p>
+                <p>
+                    <label>只读（readonly）：</label>
+                    <input type="text" value="可见不可改" readonly>
+                    <!-- ↑ readonly 不能修改但提交时会包含该字段 -->
+                </p>
+                <p>
+                    <label>必填（required）：</label>
+                    <input type="text" required placeholder="不填无法提交">
+                </p>
+            </fieldset>
+
+            <!-- 按钮 -->
+            <p>
+                <button type="submit">&lt;button type="submit"&gt; 提交</button>
+                <button type="reset">&lt;button type="reset"&gt; 重置</button>
+                <button type="button" onclick="alert('按钮被点击了！')">
+                    &lt;button type="button"&gt; 普通按钮（需配合 JS）
+                </button>
+            </p>
+        </form>
+    </section>
+
+    <hr>
+
+
+    <!-- ============================================================ -->
+    <!-- ═══════════════  7. HTML 实体  ═══════════════ -->
+    <!-- ============================================================ -->
+    <section id="entity">
+        <h2>7. HTML 实体（转义字符）</h2>
+        <p>HTML 中某些字符有特殊含义，需要用实体来表示：</p>
+        <ul>
+            <li><code>&amp;lt;</code> = &lt;  （小于号）</li>
+            <li><code>&amp;gt;</code> = &gt;  （大于号）</li>
+            <li><code>&amp;amp;</code> = &amp;  （和号）</li>
+            <li><code>&amp;quot;</code> = &quot;（双引号）</li>
+            <li><code>&amp;nbsp;</code> = &nbsp;（不换行空格）</li>
+            <li><code>&amp;copy;</code> = &copy;（版权符号）</li>
+            <li><code>&amp;reg;</code> = &reg;（注册商标）</li>
+        </ul>
+    </section>
+
+    <hr>
+
+
+    <!-- ============================================================ -->
+    <!-- ═══════════════  8. 语义化标签  ═══════════════ -->
+    <!-- ============================================================ -->
+    <section id="semantic">
+        <h2>8. HTML5 语义化标签</h2>
+
+        <p>语义化标签让 HTML 结构更有意义，对 SEO 和无障碍访问友好。</p>
+
+        <!-- 用 article 表示独立的内容块 -->
+        <article>
+            <h3>&lt;article&gt; 文章/独立内容</h3>
+            <p>article 代表独立、完整的内容块，比如一篇博客、一条新闻。</p>
+        </article>
+
+        <article>
+            <h3>另一个 article</h3>
+            <p>多个 article 之间互相独立。</p>
+        </article>
+
+        <!-- section 表示页面中的一个区域/章节 -->
+        <section>
+            <h3>&lt;section&gt; 区域</h3>
+            <p>section 表示一个主题分组，通常带标题。</p>
+        </section>
+
+        <!-- aside 侧边栏/旁注 -->
+        <aside>
+            <h3>&lt;aside&gt; 侧边栏</h3>
+            <p>aside 用于表示与主内容相关的附加信息（侧边栏、广告、相关链接等）。</p>
+        </aside>
+
+        <!-- details + summary 折叠展开 -->
+        <details>
+            <summary>&lt;details&gt; 点击展开（&lt;summary&gt; 是标题）</summary>
+            <p>这里是隐藏的内容，点击上面的标题可以展开/折叠。</p>
+            <p>非常适合做 FAQ 或帮助文档！</p>
+        </details>
+
+        <details open>
+            <summary>&lt;details open&gt; 默认展开</summary>
+            <p>加上 open 属性，页面加载时就处于展开状态。</p>
+        </details>
+
+        <!-- time 时间语义 -->
+        <p>&lt;time&gt; 语义化时间：<time datetime="2026-05-17">2026年5月17日</time></p>
+    </section>
+
+    <hr>
+
+
+    <!-- ============================================================ -->
+    <!-- ═══════════════  9. 多媒体  ═══════════════ -->
+    <!-- ============================================================ -->
+    <section id="media">
+        <h2>9. 多媒体</h2>
+
+        <h3>音频 &lt;audio&gt;</h3>
+        <!-- controls 属性显示播放控件 -->
+        <audio controls src="https://www.w3schools.com/html/horse.mp3">
+            你的浏览器不支持 audio 标签。
+            <!-- ↑ 浏览器不支持的降级提示文字 -->
+        </audio>
+
+        <h3>视频 &lt;video&gt;</h3>
+        <!-- poster 是封面图   width 设置宽度   controls 显示控件 -->
+        <video controls width="400" poster="https://picsum.photos/400/225">
+            <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+            你的浏览器不支持 video 标签。
+            <!-- ↑ 可以通过多个 source 提供不同格式的视频文件 -->
+        </video>
+    </section>
+
+    <hr>
+
+
+    <!-- ============================================================ -->
+    <!-- ═══════════════  10. 其他实用标签  ═══════════════ -->
+    <!-- ============================================================ -->
+    <section id="other">
+        <h2>10. 其他实用标签</h2>
+
+        <h3>&lt;div&gt; 块级容器</h3>
+        <!-- div 是最通用的块级容器，本身没有语义，常用于布局分组 -->
+        <div style="background: #f5f5f5; padding: 10px;">
+            <p>这个区域用 &lt;div&gt; 包裹，通过 CSS 加上背景色和内边距。</p>
+        </div>
+
+        <h3>&lt;span&gt; 行内容器</h3>
+        <p>这是行内 <span style="color: blue; font-weight: bold;">&lt;span&gt; 蓝色加粗</span> 的效果。</p>
+
+        <h3>&lt;iframe&gt; 内嵌页面</h3>
+        <!-- iframe 在当前页面中嵌入另一个页面 -->
+        <iframe
+            src="https://www.example.com"
+            width="400"
+            height="200"
+            title="示例内嵌页面"
+            style="border: 1px solid #ccc;"
+        ></iframe>
+
+        <h3>&lt;noscript&gt; 无脚本提示</h3>
+        <noscript>
+            <p>你的浏览器不支持 JavaScript，或者 JS 已被禁用。</p>
+        </noscript>
+        <!-- ↑ 当浏览器不支持/禁用 JS 时，noscript 内的内容会显示 -->
+
+        <!-- progress 进度条 -->
+        <h3>&lt;progress&gt; 进度条</h3>
+        <p>下载进度：<progress value="70" max="100">70%</progress> 70%</p>
+
+        <!-- meter 度量 -->
+        <h3>&lt;meter&gt; 度量</h3>
+        <p>磁盘使用率：<meter value="65" min="0" max="100" low="30" high="80" optimum="50">65%</meter></p>
+        <!-- ↑ low 低水位  high 高水位  optimum 最优值 -->
+    </section>
+
+    <hr>
+
+    <!-- ============================================================ -->
+    <!-- ═══════════════  11. 块级 vs 行内元素  ═══════════════ -->
+    <!-- ============================================================ -->
+    <section id="block-inline">
+        <h2>11. 块级元素 vs 行内元素</h2>
+
+        <h3>块级元素（Block-level）</h3>
+        <!-- 块级元素特点：独占一行，宽度默认占满父容器 -->
+        <div style="border: 2px solid blue; padding: 10px; margin-bottom: 10px;">
+            <p><strong>&lt;div&gt;（蓝色边框）</strong> 是块级元素——</p>
+            <p>我里面的 <strong>&lt;p&gt;</strong> 也是块级元素，每个 p 独占一行。</p>
+            <p>块级元素可以包含其他块级元素（比如 div 里面可以再套 div）。</p>
+        </div>
+
+        <h3>行内元素（Inline）</h3>
+        <!-- 行内元素特点：不会换行，宽度由内容决定 -->
+        <p>
+            <span style="border: 1px solid red; padding: 2px;">红色边框的 &lt;span&gt;</span>
+            <span style="border: 1px solid red; padding: 2px;">这是第二个 &lt;span&gt;</span>
+            <span style="border: 1px solid red; padding: 2px;">这是第三个 &lt;span&gt;</span>
+            —— 行内元素不会换行，排在同一行。
+        </p>
+
+        <h3>块包含块的嵌套结构</h3>
+        <!-- 典型布局：块级容器嵌套块级子元素 -->
+        <div style="border: 2px dashed green; padding: 15px;">
+            <strong>外层 div（绿色虚线） — 块级</strong>
+            <div style="border: 1px solid orange; margin: 8px 0; padding: 8px;">
+                内层 div 1（橙色） — 块级
+            </div>
+            <div style="border: 1px solid orange; margin: 8px 0; padding: 8px;">
+                内层 div 2（橙色） — 块级
+            </div>
+            <p style="border: 1px solid purple; padding: 8px;">
+                &lt;p&gt;（紫色）也是块级，里面可以放 <span style="background:yellow;">行内元素 &lt;span&gt;</span>
+            </p>
+        </div>
+
+        <h3>❌ 行内元素不能包含块级元素</h3>
+        <p>比如 &lt;span&gt; 里面不能放 &lt;div&gt; 或 &lt;p&gt;，浏览器遇到这种情况会自动"修复"，结构会乱掉。看下面的例子：</p>
+
+        <!-- 反面教材：span 里面放 div -->
+        <div style="border: 2px dashed red; padding: 10px; background: #fff0f0;">
+            <strong style="color:red;">❌ 错误写法：span 里面嵌套 div</strong>
+            <pre style="background:#f5f5f5; padding:8px;">
+&lt;span style="border:2px solid blue;"&gt;
+    我是 span 的文字
+    &lt;div style="border:2px solid green;"&gt;我是 span 里面的 div&lt;/div&gt;
+    我是 span 后面的文字
+&lt;/span&gt;</pre>
+            <p><strong>实际渲染效果（浏览器会自动修复）：</strong></p>
+            <span style="border: 2px solid blue; padding: 4px;">
+                我是 span 的文字
+                <div style="border: 2px solid green; margin: 4px; padding: 4px;">我是 span 里面的 div</div>
+                我是 span 后面的文字
+            </span>
+            <p style="margin-top:10px;">
+                ⬆ 注意看：蓝色边框的 &lt;span&gt; **被截断了**，绿色边框的 &lt;div&gt; 跳出来独占了一行，
+                "span 后面的文字"又另起一行——浏览器自动把结构拆散了，和你想的不一样。
+            </p>
+        </div>
+
+        <h3>✅ 正确做法</h3>
+        <div style="border: 2px dashed green; padding: 10px; background: #f0fff0;">
+            <strong style="color:green;">✅ 正确：用 div 包裹块级元素</strong>
+            <pre style="background:#f5f5f5; padding:8px;">
+&lt;div style="border:2px solid blue;"&gt;
+    我是 div 的文字
+    &lt;div style="border:2px solid green;"&gt;我是嵌套的 div&lt;/div&gt;
+    我是 div 后面的文字
+&lt;/div&gt;</pre>
+            <div style="border: 2px solid blue; padding: 4px;">
+                我是 div 的文字
+                <div style="border: 2px solid green; margin: 4px; padding: 4px;">我是嵌套的 div</div>
+                我是 div 后面的文字
+            </div>
+            <p style="margin-top:10px;">⬆ 结构完整，蓝色边框包裹住了所有内容。</p>
+        </div>
+
+        <h3>三种 display 效果对比</h3>
+        <!-- 用三个 div 分别演示 inline / block / inline-block -->
+        <div style="border:2px solid #ccc; padding:10px; margin-bottom:4px;">
+            <strong>display: inline</strong>（行内）
+            —— 不能设宽高，排在一行
+            <div style="display:inline; width:200px; height:50px; border:1px solid red; padding:4px;">
+                我设了 width 200 但无效
+            </div>
+            <div style="display:inline; border:1px solid blue; padding:4px;">
+                我在同一行
+            </div>
+        </div>
+
+        <div style="border:2px solid #ccc; padding:10px; margin-bottom:4px;">
+            <strong>display: block</strong>（块级）
+            —— 可以设宽高，独占一行
+            <div style="display:block; width:200px; height:50px; border:1px solid red; padding:4px; margin-top:4px;">
+                我宽200px，独占一行
+            </div>
+            <div style="display:block; border:1px solid blue; padding:4px; margin-top:4px;">
+                我在新的一行
+            </div>
+        </div>
+
+        <div style="border:2px solid #ccc; padding:10px; margin-bottom:4px;">
+            <strong>display: inline-block</strong>（行内块）
+            —— 排在一行，但可以设宽高！
+            <div style="display:inline-block; width:200px; height:50px; border:1px solid red; padding:4px;">
+                我宽200px
+            </div>
+            <div style="display:inline-block; border:1px solid blue; padding:4px;">
+                我在同一行
+            </div>
+        </div>
+
+        <h3>常见元素分类速查</h3>
+        <table border="1" cellpadding="6" cellspacing="0">
+            <thead>
+                <tr>
+                    <th>类别</th>
+                    <th>特点</th>
+                    <th>常见标签</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>块级</strong></td>
+                    <td>独占一行，可设宽高，可包含块和行内</td>
+                    <td>div, p, h1~h6, ul, ol, li, table, form, header, section, footer</td>
+                </tr>
+                <tr>
+                    <td><strong>行内</strong></td>
+                    <td>不换行，宽高由内容决定，只能包含行内</td>
+                    <td>span, a, strong, em, img, code, q, label</td>
+                </tr>
+                <tr>
+                    <td><strong>行内块</strong></td>
+                    <td>不换行，但可以设宽高（特殊类型）</td>
+                    <td>input, button, select, textarea, img</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <hr>
+
+    <!-- ============================================================ -->
+    <!-- ═══════════════  底部 footer  ═══════════════ -->
+    <!-- ============================================================ -->
+    <footer>
+        <p>&lt;footer&gt; 页脚区域</p>
+        <p>&copy; 2026 HTML 学习示例 &nbsp;|&nbsp; 仅供学习使用</p>
+        <p>🕐 当前时间：<span id="clock">加载中...</span></p>
+        <p><a href="#top">⬆ 回到顶部</a></p>
+    </footer>
+
+    <!-- 引入 JS 文件（放在 body 最底部，保证 HTML 先加载完） -->
+    <script src="../js/script.js"></script>
+</body>
+</html>

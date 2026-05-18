@@ -1,7 +1,10 @@
 {
   "permissions": {
     "allow": [
-      "Bash(mkdir -p \"e:/softwaredate/VS code/01-HTML-CSS/01-html-basics/js\")"
+      "Bash(mkdir -p \"e:/softwaredate/VS code/01-HTML-CSS/01-html-basics/js\")",
+      "Bash(git commit *)",
+      "Bash(rm -rf \"01-html-basics/.git\")",
+      "Bash(git add *)"
     ],
     "additionalDirectories": [
       "e:\\softwaredate\\VS code\\01-HTML-CSS\\01-html-basics"
