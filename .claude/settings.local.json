@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir -p \"e:/softwaredate/VS code/01-HTML-CSS/01-html-basics/js\")"
+    ],
+    "additionalDirectories": [
+      "e:\\softwaredate\\VS code\\01-HTML-CSS\\01-html-basics"
+    ]
+  }
+}
